@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="SPACEX.HTML">
+    <link rel="stylesheet" href="Launches.html">
     <style>
         :root {
             --bg-primary: #000000;
@@ -97,7 +97,8 @@
         }
 
         .nav-links li {
-            margin-left: 30px;
+            margin-left: 20px;
+            position: relative;
         }
 
         .nav-links a {
@@ -107,6 +108,7 @@
             font-size: 14px;
             transition: var(--transition);
             position: relative;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -238,6 +240,41 @@
             color: var(--text-secondary);
             max-width: 600px;
             margin: 0 auto;
+        }
+
+        /* About Us Section */
+        .about {
+            background-color: var(--bg-secondary);
+        }
+
+        .about-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
         }
 
         /* Features Section */
@@ -599,6 +636,12 @@
         }
 
         /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .nav-links li {
+                margin-left: 15px;
+            }
+        }
+
         @media (max-width: 1024px) {
             .launch-highlight {
                 grid-template-columns: 1fr;
@@ -607,6 +650,21 @@
             
             .launch-video {
                 order: -1;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-links li {
+                margin-left: 10px;
+            }
+            
+            .nav-links a {
+                font-size: 13px;
             }
         }
 
@@ -721,11 +779,16 @@
         
         <nav>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#vehicles">Vehicles</a></li>
-                <li><a href="#missions">Missions</a></li>
                 <li><a href="#starship">Starship</a></li>
-                <li><a href="#launches">Launches</a></li>
-                <li><a href="#careers">Careers</a></li>
+                <li><a href="#dragon">Dragon</a></li>
+                <li><a href="#falcon9">Falcon 9</a></li>
+                <li><a href="#falcon-heavy">Falcon Heavy</a></li>
+                <li><a href="Launches.html">Launches</a></li>
+                <li><a href="#human-spaceflight">Human Spaceflight</a></li>
+                <li><a href="#rideshare">Rideshare</a></li>
+                <li><a href="#starlink">Starlink</a></li>
+                <li><a href="#starshield">Starshield</a></li>
+                <li><a href="#about">About Us</a></li>
             </ul>
         </nav>
     </header>
@@ -748,12 +811,31 @@
             </div>
         </section>
 
+        <!-- About Us Section -->
+        <section class="about" id="about">
+            <div class="section-header">
+                <h2>ABOUT US</h2>
+                <p>Learn about our mission, vision, and the team behind StellarX</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>At StellarX, we're dedicated to revolutionizing space technology with the ultimate goal of enabling human life on other planets. Our team of engineers, scientists, and visionaries work tirelessly to push the boundaries of what's possible in aerospace engineering.</p>
+                    <p>Founded with the vision of making space exploration accessible and sustainable, we've developed a portfolio of cutting-edge vehicles and technologies that are reshaping our relationship with space.</p>
+                    <p>From reusable rockets to advanced satellite networks, our innovations are making space more accessible while reducing costs and environmental impact.</p>
+                    <a href="#" class="btn btn-primary">Learn More About Our Mission</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="StellarX Mission Control">
+                </div>
+            </div>
+        </section>
+
         <!-- Features Section -->
         <section class="features" id="missions">
             <div class="section-header">
                 <h2>MISSIONS & ACHIEVEMENTS</h2>
-                <p>"You want to wake up in the morning and think the future is going to be great - and that's what being a spacefaring civilization is all about. It's about believing in the future and thinking that the future will be better than the past. 
-                    And I can't think of anything more exciting than going out there and being among the stars.ALZAIM ALI</p>
+                <p>"You want to wake up in the morning and think the future is going to be great - and that's what being a spacefaring civilization is all about. It's about believing in the future and thinking that the future will be better than the past. And I can't think of anything more exciting than going out there and being among the stars." - ALZAIM ALI</p>
                 <p>Pushing the boundaries of what's possible in space technology and exploration</p>
             </div>
             <div class="features-grid">
@@ -831,32 +913,60 @@
                 <p>Innovative spacecraft and launch systems designed for reliability and reusability</p>
             </div>
             <div class="products-grid">
-                <div class="product-card fade-in">
-                    <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Falcon Rocket" class="product-img">
-                    <div class="product-content">
-                        <h3>Falcon Launch Vehicles</h3>
-                        <p>Family of two-stage-to-orbit medium lift launch vehicles.</p>
-                    </div>
-                </div>
-                <div class="product-card fade-in">
+                <div class="product-card fade-in" id="starship">
                     <img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Starship" class="product-img">
                     <div class="product-content">
                         <h3>Starship</h3>
                         <p>Fully reusable spacecraft designed for missions to Mars and beyond.</p>
                     </div>
                 </div>
-                <div class="product-card fade-in">
+                <div class="product-card fade-in" id="dragon">
                     <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dragon Capsule" class="product-img">
                     <div class="product-content">
-                        <h3>Dragon Capsule</h3>
+                        <h3>Dragon</h3>
                         <p>Spacecraft capable of carrying cargo and crew to orbiting destinations.</p>
                     </div>
                 </div>
-                <div class="product-card fade-in">
-                    <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Starlink Satellites" class="product-img">
+                <div class="product-card fade-in" id="falcon9">
+                    <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Falcon 9" class="product-img">
                     <div class="product-content">
-                        <h3>Starlink Network</h3>
+                        <h3>Falcon 9</h3>
+                        <p>Two-stage rocket designed and manufactured for reliable transport of satellites and Dragon spacecraft.</p>
+                    </div>
+                </div>
+                <div class="product-card fade-in" id="falcon-heavy">
+                    <img src="https://images.unsplash.com/photo-1516849841030-1cb24157b2a7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Falcon Heavy" class="product-img">
+                    <div class="product-content">
+                        <h3>Falcon Heavy</h3>
+                        <p>World's most powerful operational rocket by a factor of two, capable of lifting nearly 64 metric tons.</p>
+                    </div>
+                </div>
+                <div class="product-card fade-in" id="human-spaceflight">
+                    <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Human Spaceflight" class="product-img">
+                    <div class="product-content">
+                        <h3>Human Spaceflight</h3>
+                        <p>Returning human spaceflight capability to the United States and making commercial space travel a reality.</p>
+                    </div>
+                </div>
+                <div class="product-card fade-in" id="rideshare">
+                    <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Rideshare" class="product-img">
+                    <div class="product-content">
+                        <h3>Rideshare</h3>
+                        <p>Providing small satellite operators with regularly scheduled, dedicated rides to orbit.</p>
+                    </div>
+                </div>
+                <div class="product-card fade-in" id="starlink">
+                    <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Starlink" class="product-img">
+                    <div class="product-content">
+                        <h3>Starlink</h3>
                         <p>Constellation of satellites providing global broadband internet.</p>
+                    </div>
+                </div>
+                <div class="product-card fade-in" id="starshield">
+                    <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Starshield" class="product-img">
+                    <div class="product-content">
+                        <h3>Starshield</h3>
+                        <p>Advanced satellite technology for government and defense applications.</p>
                     </div>
                 </div>
             </div>
@@ -880,7 +990,7 @@
             <div class="footer-column">
                 <h4>COMPANY</h4>
                 <ul class="footer-links">
-                    <li><a href="#">About</a></li>
+                    <li><a href="#about">About Us</a></li>
                     <li><a href="#">Leadership</a></li>
                     <li><a href="#">Careers</a></li>
                     <li><a href="#">Internships</a></li>
@@ -890,19 +1000,20 @@
             <div class="footer-column">
                 <h4>VEHICLES</h4>
                 <ul class="footer-links">
-                    <li><a href="#">Falcon 9</a></li>
-                    <li><a href="#">Falcon Heavy</a></li>
-                    <li><a href="#">Starship</a></li>
-                    <li><a href="#">Dragon</a></li>
+                    <li><a href="#starship">Starship</a></li>
+                    <li><a href="#dragon">Dragon</a></li>
+                    <li><a href="#falcon9">Falcon 9</a></li>
+                    <li><a href="#falcon-heavy">Falcon Heavy</a></li>
                 </ul>
             </div>
             <div class="footer-column">
-                <h4>MISSIONS</h4>
+                <h4>SERVICES</h4>
                 <ul class="footer-links">
-                    <li><a href="#">Launch Schedule</a></li>
-                    <li><a href="#">Commercial Crew</a></li>
-                    <li><a href="#">Dragon Missions</a></li>
-                    <li><a href="#">Starlink</a></li>
+                    <li><a href="#launches">Launch Schedule</a></li>
+                    <li><a href="#human-spaceflight">Human Spaceflight</a></li>
+                    <li><a href="#rideshare">Rideshare</a></li>
+                    <li><a href="#starlink">Starlink</a></li>
+                    <li><a href="#starshield">Starshield</a></li>
                 </ul>
             </div>
             <div class="footer-column">
